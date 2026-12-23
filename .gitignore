@@ -1,0 +1,18 @@
+# Python
+__pycache__/
+*.pyc
+.venv/
+venv/
+
+# Local output and diagnostics
+probe_output.txt
+sitecheck_output.txt
+sitecheck.bat
+tools/sitecheck.py
+HANDOFF.md
+to-github/
+
+# Never commit the archive or its private data
+.archiver/
+Archive/
+*.sqlite3*
