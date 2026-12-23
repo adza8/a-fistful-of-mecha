@@ -1,132 +1,86 @@
 # A Fistful of Mecha
 
-I design mecha, so I keep a large collection of other people's to learn from. The trouble is that good pictures of any one machine are scattered over shops, wikis and review blogs, a fair few of them in Japanese, and the best angles are often forty seconds of a twenty-minute review.
+A local mecha reference archiver: official photos, drawings, sketches and line art and trimmed video reviews, saved into one tidy folder.
 
-This finds them for you. Type a name and it searches all of those places at once, shows you what it found, and saves whatever you pick at full resolution, properly named, in the right folder. Videos open in a trimmer, so you keep the forty seconds and leave the rest.
+Local web app: search official/shop photos and YouTube for one item (English + Japanese), pick images, trim videos on a timeline, and save everything into `C:\Archive\<Category>\` with consistent names.
 
-It runs on your own computer and opens in your browser. There's no account and there are no API keys.
+## One-time setup (Windows)
 
-(The name is from *A Fistful of Dollars*, Leone's 1964 western, which was itself borrowed from Kurosawa's *Yojimbo*.)
-
----
-
-# The manual
-
-## Setting it up
-
-You'll need Windows. Open PowerShell and install the three things it leans on:
+Open **PowerShell** and run:
 
 ```powershell
 winget install -e --id Python.Python.3.12
 winget install -e --id Gyan.FFmpeg
-winget install -e --id DenoLand.Deno
+winget install -e --id DenoLand.Deno      # yt-dlp needs a JavaScript runtime for YouTube
 ```
 
-Python runs it, FFmpeg cuts the video, and Deno is what the YouTube downloader needs to read YouTube's pages. Close PowerShell afterwards so Windows notices them.
+Close PowerShell and open a new one (so PATH picks up the new tools), then:
 
-Then download this repo, double-click `setup.bat` once, and `run.bat` whenever you want to use it. It opens at <http://127.0.0.1:8765/>, and closing the black window stops it.
-
-## Searching
-
-1. **English name.** The only thing a search can't do without. Names you've used before autocomplete and fill in the rest.
-2. **Japanese name.** Optional, but it finds a lot more. Press *Suggest* and it'll try to look the name up for you.
-3. **Short name** and **variant** make the filename. The variant is also a strict filter: type `RG`, `MP-52` or `Robot Damashii` and product photos and reviews of anything else are thrown out.
-4. **Category** is the folder it all goes into.
-5. **Tick what you want:** product photos, drawings and sketches, YouTube reviews, anime clips. Anime clips only turn up when you ask for them.
-
-Every site can be switched off by itself, and the *sources* panel tells you what each one returned, or why it didn't.
-
-Click pictures to select them, press ⤢ to see one full size, then *Save selected*.
-
-## Trimming a video
-
-Click a video to open it. Click the timeline once where you'd like to start and again where you'd like to stop, and that stretch is kept. Keep as many as you like; each becomes its own file.
-
-| | |
-|---|---|
-| `I` / `O` | start / end at the playhead |
-| `Esc` | cancel a half-made range |
-| `Shift` + click | move the playhead without marking anything |
-| drag an edge | adjust a range |
-| click a chapter | keep or drop the whole chapter |
-
-The purple shape along the timeline is where other viewers replayed the most, which in a review tends to be a good place to look first. Sponsor reads and intros are already marked as cut, using [SponsorBlock](https://sponsor.ajay.app/), and you can untick any of them.
-
-*Download kept ranges* fetches only those seconds, at up to 1080p, in a format a phone will play.
-
-## Where it all goes
-
-```
-C:\Archive\<Category>\<SHORTNAME>-<VARIANT>_<SOURCE>_<NN>.<ext>
-C:\Archive\Mobile Suits\NU-GUNDAM-EG_HLJ_01.jpg
+```powershell
+cd "$env:USERPROFILE\OneDrive\Documents\archiver"
+.\setup.bat
 ```
 
-Numbers carry on from the last one used, and nothing is ever overwritten. A small database in `C:\Archive\.archiver` remembers which page each file came from, so you can always find your way back to it.
+`setup.bat` creates a virtual environment in `%LOCALAPPDATA%\MechaArchiver\venv` (kept out of OneDrive on purpose), runs `pip install -r requirements.txt`, and installs Playwright's Chromium.
 
-To keep the archive somewhere else, set `ARCHIVE_ROOT` before starting `run.bat`.
+## Run
 
----
+Double-click `run.bat` (or run it from a terminal). It serves on <http://127.0.0.1:8765/> and opens your browser. Close the window to stop.
 
-# How it works
+## Check the scrapers against the live sites
 
-Downloading a picture is easy. Most of the work here went into knowing whether it's a picture of the right robot.
+`probe.bat` runs every adapter with built-in test queries and writes `probe_output.txt`. Options:
 
-## Telling one robot from another
+```
+probe.bat --only hlj tamashii
+probe.bat --en "hg nu gundam" --jp "νガンダム"
+probe.bat --no-clip           # skip the 6-second test download
+probe.bat --matrix            # one query per franchise (Gundam, Eva, Geass, Patlabor, Macross, 86,
+                              # Gurren Lagann, Zoids, Votoms, Transformers) across every image source
+```
 
-Ask a shop for an *EG Nu Gundam* and its search engine will happily return every Gundam it sells, along with anything that has "eg" in it, *Aegis* included. To a search engine they're nearly the same words. To anyone who cares, they're different machines.
+## Using it
 
-So the tool reads names the way a collector would, and sorts the words in them into three kinds:
+1. **English name** (required). Saved names autocomplete, and picking one fills in the rest.
+2. **Japanese name** (optional). Saved with the English name, so you enter it once.
+3. **Series** (in the Drawings & sketches block, optional): used by Settei Dreams, whose design-sheet galleries are per series and unnamed (001.png…). Type the show ("Patlabor", "Gundam 0083", "Char's Counterattack"); you get the whole gallery as thumbnails, and only the sheets you save are downloaded full size.
+4. **Short name + Variant / product line** build the filenames, and the variant is a must for product photos and reviews: with `MP-52`, `RG`, `Studio Series 86`, `Robot Damashii ver. A.N.I.M.E.`, `AMK Pro`, a result only shows if its title has that grade / line / number (spelling variants understood: Masterpiece = MP, Studio Series = SS, Robot Damashii = ROBOT魂, Real Grade = RG). The Sources panel shows how many results each site lost to it. Drawings & sketches and anime clips ignore it. Filenames: `NU-GUNDAM` + `EG` → `NU-GUNDAM-EG_HLJ_01.jpg`.
+5. **Category** is the top-level archive folder. *New…* creates one.
+6. Toggles: **Product photos** (shops, official sites, reviews, builds) / **Drawings & sketches** (line art, settei and design sheets: Fandom wikis / TFWiki, Settei Dreams) / YouTube reviews / anime clips. Anime clips are searched only when that box is ticked. Each photo/drawing toggle has chips to switch individual sites off; product-photo chips are grouped Gundam / Transformers / General. Results land in separate Photos / Drawings & sketches / Videos tabs.
 
-- **The grade** – EG, HG, RG, MG, PG and so on, however they're spelt. If you asked for a Real Grade, a Master Grade is a different kit, and it goes.
-- **The words everything has** – *Gundam*, *mobile suit*, *1/144*. Matching these proves almost nothing, so they count for almost nothing.
-- **The words that identify it** – *Nu*, *Reginleif*, *Barbatos*. Every one of these has to be in the title.
+Leaving the English name with the Japanese name or series empty looks them up automatically (Fandom wiki infoboxes, 1999.co.jp, AniList for romanised series titles) and offers them as one-click suggestions.
 
-Numbers get the same suspicion. If a title names a different machine from the same family, it's rejected however well the rest of it fits: *Unit-01* won't return Unit-02, *VF-1S* won't return VF-1J, and *Zaku II* won't return Zaku III. A title with no number at all gets the benefit of the doubt.
+**Franchises.** The name (plus the Japanese name and series, if given) decides which wikis are searched: Gundam Wiki for Gundam, the Evangelion wiki for Eva, Code Geass, 86, Patlabor, Macross, Votoms, Full Metal Panic, Zoids, Gurren Lagann, Mazinger/Getter, Eureka Seven, Armored Core, Gridman, and TFWiki for Transformers. For a show it doesn't know, it guesses `<series>.fandom.com` and checks that the wiki exists. Model numbers are matched strictly, so *Unit-01* never returns Unit-02, *Ingram 3* never returns Ingram 2, and *VF-1S* never returns VF-1J.
 
-What's left is scored. The full name in one piece scores highest, a matching grade adds to it, and unexplained words beside the name take away from it, more so if they're joined by a hyphen. That's how *Hi-Nu* ends up below *Nu*, though it contains the whole of the name you typed. Decals, keyrings and upgrade parts "for" the kit are dropped along the way.
+**Transformers.** threezero (DLX / MDLX, its own Odoo shop), Yolopark and TFSafari (Shopify stores; one photo per product when the store throttles product pages) cover the official licensed and third-party toys. Seibertron's toy galleries (100-300 photos per toy, filtered by character name through its gallery list, not its disallowed search) and TFU.info (opened only via the TFWiki toy entry's own link, so it's always the same toy) add big per-toy galleries. Hasbro Pulse, Blokees, BigBadToyStore, Tformers and TFW2005 aren't sources: their robots.txt, private data APIs or bot checks (Cloudflare, cookie tests) rule them out. Official toys (Masterpiece, Studio Series, Legacy, Generations…) come from TFWiki's per-character toy galleries (*TFWiki toys* source). Lines you name (MP-52, Studio Series) are sorted first. Character art and animation stills come from TFWiki's character pages under Drawings & sketches. Third-party lines (Yolopark, Threezero, Robosen) aren't on TFWiki, so they come from the review blogs and YouTube. Showzstore is behind a Cloudflare challenge, so it isn't a source.
 
-## Asking twice, in two languages
+Each source × language runs separately. The *Sources* panel shows each one's status, count and any error, so one broken site doesn't affect the rest.
 
-Shops disagree about what things are called, so one search is really several. If `EG` finds little, it tries *Entry Grade*, and then the name without its grade. Whatever comes back is judged against what you typed, and not against the phrasing that happened to find it.
+**Images**: full-resolution originals are downloaded to a cache and perceptually hashed. Duplicates collapse into the highest-resolution copy (the `+N` badge lists the others). Click to select, ⤢ to view full size, then *Save selected*.
 
-Japanese listings get the same treatment. ν, ニュー and *Nu* are one word, 3号機 is a 3, and ROBOT魂 is Robot Spirits.
+**Videos**: click a row to open the trimmer.
+- Click the timeline once for a start and again for an end. That range is kept. Drag a range's edges to adjust, or type exact seconds in the side panel.
+- `I` / `O` mark start / end at the playhead. `Esc` cancels a half-set range. Shift-click (or the ruler) only seeks.
+- Click a chapter to keep or un-keep it as a whole.
+- SponsorBlock segments are pre-marked as cut. A kept range that overlaps one is split around it. Untick a segment to allow it.
+- *Download kept ranges* fetches only those sections with `yt-dlp --download-sections`, capped at 1080p, preferring H.264/AAC MP4 so the phone plays them. Each range becomes its own file. *Mute* drops the audio.
 
-If you don't know the Japanese name, *Suggest* looks in three places: the info box on the machine's wiki page, the Japanese half of a hobby shop that lists the same item number in both languages, and AniList for the name of the series. It only offers suggestions, and nothing's saved until you choose one.
+## Naming
 
-## Knowing which wiki to open
+`C:\Archive\<Category>\<SHORTNAME>-<VARIANT>[_<SOURCE>]_<NN>.<ext>`
 
-The name also decides where to look. *Lancelot* means Code Geass, *VF-1S* means Macross and *Starscream* means Transformers, so each goes to its own wiki. If it doesn't recognise the show, it guesses the wiki's address from the series name and checks that it exists before using it.
+- NN continues from the highest existing number for that name, and files are created exclusively, so nothing is ever overwritten.
+- Image source tags: BANDAI, TAMASHII, GSC, TFWIKI, TFSAFARI, YOLOPARK, THREEZERO, SEIBERTRON, TFU, HLJ, PBANDAI, WIKI, FANDOM, DALONG, MECHAALLIANCE, GUNJAP, GKC, GUNDAMGUY, SCHIZO9, SETTEI, VCA. Clips have no tag unless you type one (e.g. `YT`).
+- Every saved file's source URL is logged in `C:\Archive\.archiver\archiver.sqlite3` (table `files`), along with the page it came from and the start/end times for clips.
 
-## Not showing you the same picture nine times
+## Files the tool keeps
 
-Every shop uses the same official photos, resized and compressed differently, so no two files match exactly even when the pictures do. Each image is therefore boiled down to a 64-bit fingerprint of its light and dark shapes (a *perceptual hash*), which survives resizing. If two fingerprints differ by six bits or fewer, they're treated as one picture, and you're shown the largest copy. The `+N` badge has the others.
+`C:\Archive\.archiver\` holds the database, `config.json` (settings, also editable in the app), the image cache (pruned after 7 days), temp downloads and logs. `C:\Archive\.stignore` contains `/.archiver`, so Syncthing never syncs it.
 
-## Being a decent guest
+## Settings worth knowing (`config.json`)
 
-These are mostly small shops and fan sites, and I'd like them to stay up. The tool asks any one site for about one thing a second, slower for those that mind, and keeps the pages it's read so a repeated search needn't ask again.
-
-Some sites aren't here because they'd rather not be. Hasbro Pulse, BigBadToyStore, Blokees, TFW2005, Tformers and Showzstore turn automated visitors away in one form or another, and I haven't tried to get around that.
-
----
-
-# What it can't do
-
-- **It breaks when websites change.** Each site has its own small reader in `app/sources`, and a redesign can stop one working. The others carry on without it. `probe.bat` tests them all and tells you which.
-- **It believes titles.** If a seller mislabels a kit, so will it.
-- **It doesn't own the pictures, and neither do you.** They belong to the people who took them. I use mine for reference, and I'd ask you to do the same.
-
-## What's where
-
-| | |
-|---|---|
-| `app/sources/match.py` | telling one robot from another |
-| `app/sources/` | one file per website |
-| `app/franchise.py` | which show, and so which wiki |
-| `app/jpname.py` | the Japanese name suggestions |
-| `app/images.py`, `app/naming.py` | fingerprints, filenames and saving |
-| `static/` | the page you see, trimmer included |
-| `tools/probe.py` | the check behind `probe.bat` |
-
-Settings live in `C:\Archive\.archiver\config.json`, and most can be changed from inside the app.
-
-Built on [FastAPI](https://fastapi.tiangolo.com/), [yt-dlp](https://github.com/yt-dlp/yt-dlp), [Playwright](https://playwright.dev/), [ImageHash](https://github.com/JohannesBuchner/imagehash) and [SponsorBlock](https://sponsor.ajay.app/).
+- `youtube.*_queries_*`: the search templates (`{q}` = the name). Tune these to how you search.
+- `franchise_wikis`: fallback wikis for names that match no known franchise and no series wiki (add any `<name>.fandom.com`). Known franchises are routed automatically (`app/franchise.py`).
+- `min_interval_per_host_s`, `max_concurrency_per_host`: politeness limits per site.
+- `max_products_per_source`: how many matching product pages each shop search opens.
+- `disabled_sources`: e.g. `["hlj"]` to hide a source entirely.

@@ -1,0 +1,46 @@
+Python 3.14.6 on Windows-11-10.0.26200-SP0
+  yt-dlp       2026.10.26
+  yt-dlp-ejs   0.8.0
+  fastapi      0.162.6
+  httpx        0.28.1
+  selectolax   1.0.2
+  imagehash    4.3.2
+  Pillow       13.0.0
+  playwright   1.65.1
+  ffmpeg       C:\Users\adity\AppData\Local\ffmpeg\ffmpeg-8.1.1-full_build\bin\ffmpeg.EXE
+  deno         C:\Users\adity\AppData\Local\Microsoft\WinGet\Packages\DenoLand.Deno_Microsoft.Winget.Source_8wekyb3d8bbwe\deno.EXE
+
+=== tfu ===
+  [en] 'masterpiece mp-3 starscream': 10 result(s) in 5.7s
+    - http://www.tfu.info/2007/Decepticon/MPStarscream/robotmode.jpg
+      page: http://www.tfu.info/2007/Decepticon/MPStarscream/starscream.htm  title: TFU: Masterpiece — Starscream — MP-3
+    - http://www.tfu.info/2007/Decepticon/MPStarscream/vehiclemode.jpg
+      page: http://www.tfu.info/2007/Decepticon/MPStarscream/starscream.htm  title: TFU: Masterpiece — Starscream — MP-3
+    - http://www.tfu.info/2007/Decepticon/MPStarscream/robotmode2.jpg
+      page: http://www.tfu.info/2007/Decepticon/MPStarscream/starscream.htm  title: TFU: Masterpiece — Starscream — MP-3
+    - http://www.tfu.info/2007/Decepticon/MPStarscream/robotmode3.jpg
+      page: http://www.tfu.info/2007/Decepticon/MPStarscream/starscream.htm  title: TFU: Masterpiece — Starscream — MP-3
+    first image fetched: 591x640 jpg 116 KB phash=a192d59ed92889f6
+  [en] 'classics starscream': 15 result(s) in 1.2s
+    - http://www.tfu.info/2006/Decepticon/ClassicsStarscream/robotmode.jpg
+      page: http://www.tfu.info/2006/Decepticon/ClassicsStarscream/starscream.htm  title: TFU: Classics — Starscream
+    - http://www.tfu.info/2006/Decepticon/ClassicsStarscream/vehiclemode.jpg
+      page: http://www.tfu.info/2006/Decepticon/ClassicsStarscream/starscream.htm  title: TFU: Classics — Starscream
+    - http://www.tfu.info/2006/Decepticon/ClassicsStarscream/facepic.jpg
+      page: http://www.tfu.info/2006/Decepticon/ClassicsStarscream/starscream.htm  title: TFU: Classics — Starscream
+    - http://www.tfu.info/2006/Decepticon/ClassicsStarscream/missile.jpg
+      page: http://www.tfu.info/2006/Decepticon/ClassicsStarscream/starscream.htm  title: TFU: Classics — Starscream
+    first image fetched: 545x640 jpg 106 KB phash=a04bd49681ad9bfc
+
+=== seibertron ===
+  [en] 'masterpiece starscream': 278 result(s) in 0.5s
+    - https://www.seibertron.com/images/toys/files/149/masterpiece-movie-starscream-001.jpg
+      page: https://www.seibertron.com/transformers/toys/gallery/masterpiece-movie/starscream/2387/  title: Seibertron: STARSCREAM Masterpiece Movie Series
+    - https://www.seibertron.com/images/toys/files/149/masterpiece-movie-starscream-002.jpg
+      page: https://www.seibertron.com/transformers/toys/gallery/masterpiece-movie/starscream/2387/  title: Seibertron: STARSCREAM Masterpiece Movie Series
+    - https://www.seibertron.com/images/toys/files/149/masterpiece-movie-starscream-003.jpg
+      page: https://www.seibertron.com/transformers/toys/gallery/masterpiece-movie/starscream/2387/  title: Seibertron: STARSCREAM Masterpiece Movie Series
+    - https://www.seibertron.com/images/toys/files/149/masterpiece-movie-starscream-004.jpg
+      page: https://www.seibertron.com/transformers/toys/gallery/masterpiece-movie/starscream/2387/  title: Seibertron: STARSCREAM Masterpiece Movie Series
+    first image fetched: 1200x1581 jpg 406 KB phash=ab95b485946a8bd6
+  [en] 'studio series coronation starscream': 0 result(s) in 0.1s
